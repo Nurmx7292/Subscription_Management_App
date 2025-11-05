@@ -7,4 +7,5 @@ export {
   selectSubscriptionsLoading,
   selectSubscriptionsError,
 } from './model/subscriptionSlice'
+export { SubscriptionCard } from './ui/SubscriptionCard'
 
