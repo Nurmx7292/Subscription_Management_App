@@ -1,7 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit'
+import { subscriptionsReducer } from '../entities/subscription'
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    subscriptions: subscriptionsReducer,
+  },
 })
 
 export type AppStore = typeof store
