@@ -1,0 +1,119 @@
+[33mcommit a2d92f38b9b8fd65a7c23058c9b2afedc2f34853[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m)[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Thu Nov 6 12:53:32 2025 +0100
+
+    fix(tests, types): stabilize Vitest setup and remove any from page/tests
+    
+    tests: use @testing-library/jest-dom/vitest; fix SubscriptionCard aria-label query
+    
+    pages: type-safe selectors in SubscriptionsList (no any)
+    
+    tests: typed preloaded state and mocks for SubscriptionsList; typed fetchSubscriptions mock
+
+[33mcommit 419003435ca14152c7b0a12ed37cf90efb491aaa[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Thu Nov 6 11:34:30 2025 +0100
+
+    test(ui): add unit tests for SubscriptionCard and SubscriptionsList
+    
+    SubscriptionCard: renders data, formats, cancel disabled, onCancel
+    
+    SubscriptionsList: Loading/Error/Empty/Success states with mocked thunk
+
+[33mcommit f36933a97319b98ee562f6237fc39bb5035559fb[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Thu Nov 6 11:19:28 2025 +0100
+
+    test(api, entities/subscription): add unit tests for mock API and subscriptions slice
+    
+    api: test fetchSubscriptions returns mocks and enforces 1s delay
+    
+    slice: test initial state, thunk pending/fulfilled/rejected, cancelSubscription reducer
+
+[33mcommit 4b6d18a655b06b41fac16e171b5ad97a42313ac8[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 16:16:46 2025 +0100
+
+    feat(pages): add SubscriptionsList page and render it in App
+    
+    add pages/SubscriptionsList/SubscriptionsList.tsx (load, error, empty, list)
+    
+    export page via pages/SubscriptionsList/index.ts
+    
+    render SubscriptionsList as root content in src/App.tsx
+
+[33mcommit c653b8820a12a4a5f93236c671e743542d735e5a[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 15:40:20 2025 +0100
+
+    feat(entities/subscription/ui): add SubscriptionCard with styled-components
+    
+    display title, status, price and next payment date
+    
+    use formatCurrency/formatDate helpers
+    
+    cancel button disables when status is cancelled
+    
+    export component via entities/subscription/index.ts
+
+[33mcommit 266fb359052e77b6a46b4965b320fd048c389d14[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 15:19:12 2025 +0100
+
+    feat(shared/lib): add formatting utils formatCurrency formatDate and public export from index.ts
+
+[33mcommit ed0294336450081b46ab57dd5b80faa7287ae8f3[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 15:06:34 2025 +0100
+
+    feat(entities/subscription): add domain types and subscriptions slice with async fetch
+    
+    add model/types.ts with Subscription and SubscriptionStatus; export via entities/subscription/index.ts
+    
+    add model/subscriptionSlice.ts with fetchSubscriptionsThunk, cancelSubscription, selectors
+    
+    wire subscriptionsReducer into app/store.ts
+
+[33mcommit 752d496fe9aaafc9c75c4c7938f33547bd6469fc[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 14:44:00 2025 +0100
+
+    feat(mock, api): add subscription mocks and mock API with 1s delay
+    
+    add shared/mock/mock-data.ts with 3 subscriptions
+    
+    export mockSubscriptions via shared/mock/index.ts
+    
+    add shared/api/subscriptions.ts returning mockSubscriptions after 1s
+    
+    export fetchSubscriptions via shared/api/index.ts
+
+[33mcommit e517a9898a368bd0a713c4529ea62ee85c47bce5[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 13:52:20 2025 +0100
+
+    feat(app): configure Redux store and UI providers
+    
+    add app/store.ts with typed RootState/AppDispatch
+    
+    wrap App with Provider, ThemeProvider, GlobalStyle in src/main.tsx
+    
+    add theme tokens and GlobalStyle in src/shared/ui/theme
+
+[33mcommit fb44bf5887104d904674bc1c6d7a7d79c7308c34[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 13:45:23 2025 +0100
+
+    chore: add deps and tooling
+
+[33mcommit 76e0723a7736a937a6a84cffb8d762c3c23afbb1[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Wed Nov 5 13:35:04 2025 +0100
+
+    chore: scaffold lite FSD architecture and public API indexes
+
+[33mcommit 92cde207f9bc6bde0089ab7794c35a12a0f211bc[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m
+Author: Nurmx7292 <raxmetnur04@gmail.com>
+Date:   Tue Nov 4 14:40:53 2025 +0100
+
+    init: initialize React + TS vite project with removed boilerplate code
