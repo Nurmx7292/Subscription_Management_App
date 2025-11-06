@@ -8,13 +8,8 @@ import {
 import type { RootState } from '../../../app/store'
 import type { Subscription } from './types'
 
-vi.mock('../../../shared/api', () => {
-  return {
-    fetchSubscriptions: vi.fn(),
-  }
-})
-
-const { fetchSubscriptions } = await import('../../../shared/api') as any
+vi.mock('../../../shared/api', () => ({ fetchSubscriptions: vi.fn() }))
+import { fetchSubscriptions } from '../../../shared/api'
 
 function createTestStore() {
   return configureStore({
@@ -39,17 +34,17 @@ describe('subscriptions slice', () => {
   })
 
   it('has initial state', () => {
-    const state = subscriptionsReducer(undefined as any, { type: '@@INIT' })
+    const state = subscriptionsReducer(undefined as never, { type: '@@INIT' })
     expect(state).toMatchObject({ items: [], loading: 'idle', error: undefined })
   })
 
   it('fetchSubscriptionsThunk fulfilled updates items and loading', async () => {
-    fetchSubscriptions.mockResolvedValueOnce(sample)
+    vi.mocked(fetchSubscriptions).mockResolvedValueOnce(sample)
     const store = createTestStore()
     const before = (store.getState() as RootState).subscriptions
     expect(before.loading).toBe('idle')
 
-    const promise = store.dispatch(fetchSubscriptionsThunk() as any)
+    const promise = store.dispatch(fetchSubscriptionsThunk())
     const pending = (store.getState() as RootState).subscriptions
     expect(pending.loading).toBe('pending')
 
@@ -60,17 +55,16 @@ describe('subscriptions slice', () => {
   })
 
   it('fetchSubscriptionsThunk rejected sets error and failed loading', async () => {
-    fetchSubscriptions.mockRejectedValueOnce(new Error('boom'))
+    vi.mocked(fetchSubscriptions).mockRejectedValueOnce(new Error('boom'))
     const store = createTestStore()
-    const promise = store.dispatch(fetchSubscriptionsThunk() as any)
-    await promise
+    await store.dispatch(fetchSubscriptionsThunk())
     const state = (store.getState() as RootState).subscriptions
     expect(state.loading).toBe('failed')
     expect(state.error).toBeTruthy()
   })
 
   it('cancelSubscription switches status to cancelled', () => {
-    const withData = subscriptionsReducer(undefined as any, {
+    const withData = subscriptionsReducer(undefined as never, {
       type: fetchSubscriptionsThunk.fulfilled.type,
       payload: sample,
     })

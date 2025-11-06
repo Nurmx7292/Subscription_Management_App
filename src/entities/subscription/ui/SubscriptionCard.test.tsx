@@ -31,7 +31,7 @@ describe('SubscriptionCard', () => {
   it('disables button when status is cancelled', () => {
     const cancelled = { ...base, status: 'cancelled' as const }
     render(<SubscriptionCard subscription={cancelled} />)
-    const btn = screen.getByRole('button', { name: /cancelled/i })
+    const btn = screen.getByRole('button', { name: /cancel subscription s1/i })
     expect(btn).toBeDisabled()
   })
 })

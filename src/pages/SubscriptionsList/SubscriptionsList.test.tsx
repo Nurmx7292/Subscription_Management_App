@@ -6,14 +6,17 @@ import { SubscriptionsList } from './SubscriptionsList'
 import { subscriptionsReducer } from '../../entities/subscription'
 
 vi.mock('../../entities/subscription', async (orig) => {
-  const mod = await orig()
+  const mod = (await orig()) as Record<string, unknown>
   return {
     ...mod,
     fetchSubscriptionsThunk: () => ({ type: 'noop/thunk' }),
-  }
+  } as typeof mod & { fetchSubscriptionsThunk: () => { type: string } }
 })
 
-function renderWithStore(preloaded?: any) {
+type SliceState = ReturnType<typeof subscriptionsReducer>
+type Preloaded = { subscriptions: SliceState }
+
+function renderWithStore(preloaded?: Preloaded) {
   const store = configureStore({
     reducer: { subscriptions: subscriptionsReducer },
     preloadedState: preloaded,
