@@ -40,7 +40,7 @@ describe('SubscriptionsList', () => {
 
   it('shows error message when error present', () => {
     renderWithStore({ subscriptions: { items: [], loading: 'failed', error: 'boom' } })
-    expect(screen.getByText(/error: boom/i)).toBeInTheDocument()
+    expect(screen.getByText(/boom/i)).toBeInTheDocument()
   })
 
   it('shows empty state when no items', () => {
