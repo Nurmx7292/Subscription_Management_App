@@ -1,4 +1,4 @@
-# Cleeng Front-end Intern Tech Task
+# Subscriptions Mangement App
 
 This is a React + TypeScript app for managing user subscriptions. App uses mock API and implements clean state management and styling best practices.
 
